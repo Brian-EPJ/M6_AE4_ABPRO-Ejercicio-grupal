@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74ABE2, #5563DE);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 450px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        p {
+            color: #444;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        img {
+            border-radius: 50%;
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin-bottom: 15px;
+        }
+
+        a, button {
+            color: white;
+            background-color: #5563DE;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin: 5px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        a:hover, button:hover {
+            background-color: #4350c8;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Perfil del usuario</h2>
+
+    <!-- Imagen según el rol -->
+    <div sec:authorize="hasRole('ADMIN')">
+        <img th:src="@{/images/admin1.jpeg}" alt="Perfil admin">
+        <p>Administrador del sistema</p>
+    </div>
+
+    <div sec:authorize="hasRole('USER')">
+        <img th:src="@{/images/user1.jpeg}" alt="Perfil usuario">
+        <p>Usuario registrado</p>
+    </div>
+
+    <p>Usuario autenticado: <strong th:text="${usuario}">username</strong></p>
+
+    <!-- Botón volver -->
+    <a th:href="@{/}">Volver al inicio</a>
+</div>
+</body>
+</html>

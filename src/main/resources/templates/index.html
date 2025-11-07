@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74ABE2, #5563DE);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 450px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        img {
+            border-radius: 50%;
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin-bottom: 15px;
+        }
+
+        nav a, button {
+            color: white;
+            background-color: #5563DE;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin: 5px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover, button:hover {
+            background-color: #4350c8;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        p {
+            color: #444;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Bienvenido <span th:text="${usuario}">invitado</span></h1>
+
+    <!-- Imagen según el rol -->
+    <div sec:authorize="hasRole('ADMIN')">
+        <img th:src="@{/images/admin1.jpeg}" alt="Perfil admin">
+        <p>Administrador del sistema</p>
+    </div>
+
+    <div sec:authorize="hasRole('USER')">
+        <img th:src="@{/images/user1.jpeg}" alt="Perfil usuario">
+        <p>Usuario registrado</p>
+    </div>
+
+    <!-- Navegación -->
+    <nav>
+        <a th:href="@{/}">Inicio</a>
+
+        <!-- Solo visible para usuarios con rol USER -->
+        <span sec:authorize="hasRole('USER')">
+        <a th:href="@{/user/zona}">Zona Usuario</a>
+    </span>
+
+        <!-- Solo visible para administradores -->
+        <span sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/admin/panel}">Panel Admin</a>
+    </span>
+
+        <!-- Visible para ambos roles -->
+        <a th:href="@{/perfil}">Mi perfil</a>
+
+        <!-- Botón salir -->
+        <span sec:authorize="isAuthenticated()">
+        <form th:action="@{/logout}" method="post" style="display:inline">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <button type="submit">Salir</button>
+        </form>
+    </span>
+
+        <!-- Link login (solo si no está autenticado) -->
+        <span sec:authorize="isAnonymous()">
+        <a th:href="@{/login}">Entrar</a>
+    </span>
+    </nav>
+
+    <!-- Mensajes por rol -->
+    <div sec:authorize="hasRole('ADMIN')">
+        <p>Bloque visible solo para <strong>ADMIN</strong>.</p>
+    </div>
+
+    <div sec:authorize="hasRole('USER')">
+        <p>Bloque visible solo para <strong>USER</strong>.</p>
+    </div>
+</div>
+</body>
+</html>

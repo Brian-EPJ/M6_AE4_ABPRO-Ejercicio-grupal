@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Zona Usuario</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74ABE2, #5563DE);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 450px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #444;
+            margin-bottom: 25px;
+        }
+
+        img {
+            border-radius: 10px;
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        a {
+            background-color: #5563DE;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background-color: #4350c8;
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Zona de Usuario</h2>
+    <p>Contenido exclusivo para usuarios con rol <strong>USER</strong>.</p>
+
+    <!-- Imagen -->
+    <img th:src="@{/images/user.jpg}" alt="Gato usuario">
+
+    <!-- Prueba Thymeleaf -->
+    <p th:text="'Los gatos mandan!🎉'"></p>
+
+    <!-- Botón volver -->
+    <div>
+        <a th:href="@{/}">Volver al inicio</a>
+    </div>
+
+    <div class="footer">
+        © 2025 - Sistema de seguridad - El gato usuario
+    </div>
+</div>
+</body>
+</html>
+
